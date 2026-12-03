@@ -25,7 +25,7 @@ export class TokenService {
     const refreshPayload: TokenPayload = { ...payload, type: 'refresh' };
 
     const accessToken = jwt.sign(
-      accessPayload as object,
+      accessPayload,
       config.security.jwt.accessSecret,
       {
         expiresIn: config.security.jwt.accessExpiration as unknown as number,
@@ -37,7 +37,7 @@ export class TokenService {
     );
 
     const refreshToken = jwt.sign(
-      refreshPayload as object,
+      refreshPayload,
       config.security.jwt.refreshSecret,
       {
         expiresIn: config.security.jwt.refreshExpiration as unknown as number,

@@ -153,7 +153,7 @@ export class PasskeyService {
           id: passkey.credentialId,
           publicKey: new Uint8Array(passkey.publicKey),
           counter: passkey.counter,
-          transports: (passkey.transports ?? undefined) as AuthenticatorTransport[] | undefined,
+          transports: (passkey.transports ?? undefined),
         },
         requireUserVerification: true,
       });
